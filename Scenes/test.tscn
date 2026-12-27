@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dunjl31lih5y8"]
+
+[ext_resource type="PackedScene" uid="uid://45ax8nveygpb" path="res://Scenes/van.tscn" id="1_lc1oi"]
+[ext_resource type="Texture2D" uid="uid://cfdn3pjwygs2y" path="res://Assets/PavingStones153_1K-PNG/PavingStones153.png" id="2_8od7v"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc1oi"]
+sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
+sky_horizon_color = Color(0.5849947, 0.6599797, 0.69209695, 1)
+ground_horizon_color = Color(0.5849947, 0.6599797, 0.69209695, 1)
+
+[sub_resource type="Sky" id="Sky_8od7v"]
+sky_material = SubResource("ProceduralSkyMaterial_lc1oi")
+
+[sub_resource type="Environment" id="Environment_qc4db"]
+background_mode = 2
+sky = SubResource("Sky_8od7v")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ys1qc"]
+albedo_texture = ExtResource("2_8od7v")
+
+[node name="Test" type="Node3D" unique_id=1504177977]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=39909083]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=621436665]
+environment = SubResource("Environment_qc4db")
+
+[node name="Van" parent="." unique_id=796248308 instance=ExtResource("1_lc1oi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36614978, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1098802210]
+use_collision = true
+size = Vector3(124.02, 0.065, 123.775)
+material = SubResource("StandardMaterial3D_ys1qc")
