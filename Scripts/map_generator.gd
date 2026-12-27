@@ -1,8 +1,8 @@
 extends Node3D
 
 #region Exports
-@export var grid_width: int = 10
-@export var grid_depth: int = 10
+@export var grid_width: int = 20
+@export var grid_depth: int = 15
 @export var cell_size: float = 12.0
 @export var road_scene: PackedScene
 @export var player: CharacterBody3D
@@ -38,13 +38,54 @@ func initialize_grid():
 		grid.append(row)
 		
 func generate_roads() -> void:
-	var column_index: int = randi_range(1, grid_width - 2)
-	var row_index: int = randi_range(1, grid_depth - 2)
-	for i in range(grid_width):
-		grid[row_index][i] = 1
-	for i in range(grid_depth):
-		grid[i][column_index] = 1
-	print(grid)
+	var left: int = 2
+	var right: int = grid_width - 3
+	var top: int = 2
+	var bottom: int = grid_depth - 3
+	create_roads(Vector2i(left, top), Vector2i(right, top))
+	create_roads(Vector2i(left, bottom), Vector2i(right, bottom))
+	create_roads(Vector2i(left, top), Vector2i(left, bottom))
+	create_roads(Vector2i(right, top), Vector2i(right, bottom))
+	subdivide_block(left, right, top, bottom)
+
+func create_roads(start: Vector2i, end: Vector2i):
+	
+	if start.y == end.y:
+		for i in range(mini(start.x, end.x), maxi(start.x, end.x) + 1):
+			grid[start.y][i] = 1
+	elif start.x == end.x:
+		for i in range(mini(start.y, end.y), maxi(start.y, end.y) + 1):
+			grid[i][start.x] = 1
+
+func subdivide_block(left: int, right: int, top: int, bottom: int):
+	var width: int = right - left
+	var depth: int = bottom - top
+	var can_split_vertically: bool = width >= 8
+	var can_split_horizontally: bool = depth >= 8
+
+	if not can_split_horizontally and not can_split_vertically:
+		return
+
+	var split_vertically: bool
+
+	if can_split_horizontally and can_split_vertically:
+		split_vertically = randf() < 0.5
+	elif can_split_horizontally and not can_split_vertically:
+		split_vertically = false
+	else:
+		split_vertically = true
+
+	if split_vertically:
+		var chosen_vertical: int = randi_range(left + 4, right - 4)
+		create_roads(Vector2i(chosen_vertical, top), Vector2i(chosen_vertical, bottom))
+		subdivide_block(left, chosen_vertical, top, bottom)
+		subdivide_block(chosen_vertical, right, top, bottom)
+	else:
+		var chosen_horizontal: int = randi_range(top + 4, bottom - 4)
+		create_roads(Vector2i(left, chosen_horizontal), Vector2i(right, chosen_horizontal))
+		subdivide_block(left, right, chosen_horizontal, bottom)
+		subdivide_block(left, right, top, chosen_horizontal)
+
 
 func spawn_roads():
 	for i in range(grid_depth):
@@ -229,5 +270,3 @@ func _ready() -> void:
 	spawn_sidewalks()
 	spawn_houses()
 	spawn_player()
-	print("World: ", world_footprint)
-	print("Road count: ", road_footprints.size())
