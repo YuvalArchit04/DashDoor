@@ -6,15 +6,21 @@ extends Node3D
 @export var cell_size: float = 12.0
 @export var road_scene: PackedScene
 @export var player: CharacterBody3D
+@export var house_scene: PackedScene
 
 #endregion
 
 @onready var roads = $Roads
+@onready var houses = $Houses
+
+var world_footprint: Rect2
 
 #region array_vars
 var grid: Array = []
 var road_positions: Array[Vector3] = []
 var house_candidates: Array[Dictionary] = []
+var road_footprints: Array[Rect2] = []
+var house_footprints: Array[Rect2] = []
 
 #endregion
 
@@ -26,8 +32,8 @@ func initialize_grid():
 		grid.append(row)
 		
 func generate_roads() -> void:
-	var row_index: int = randi_range(1, grid_width - 2)
-	var column_index: int = randi_range(1, grid_depth - 2)
+	var column_index: int = randi_range(1, grid_width - 2)
+	var row_index: int = randi_range(1, grid_depth - 2)
 	for i in range(grid_width):
 		grid[row_index][i] = 1
 	for i in range(grid_depth):
@@ -40,8 +46,57 @@ func spawn_roads():
 			if grid[i][j] == 1:
 				var road_tile = road_scene.instantiate()
 				roads.add_child(road_tile)
-				road_tile.position = Vector3(j * 12, -0.1, i * 12)
+				road_tile.position = Vector3(j * cell_size, -0.1, i * cell_size)
+				road_footprints.append(Rect2((j * cell_size) - (cell_size/2),(i * cell_size) - (cell_size/2), cell_size, cell_size))
 				road_positions.append(road_tile.global_position)
+
+func get_house_rotation(direction: String) -> float:
+	match direction:
+		"above":
+			return 180.0
+		"below":
+			return 0.0
+		"left":
+			return -90.0
+		"right":
+			return 90.0
+		_:
+			return 0.0
+
+func get_house_origin(cell: Vector2i, direction: String) -> Vector3:
+	var house_position = Vector3(cell.x * cell_size, 0, cell.y * cell_size)
+	match direction:
+		"above":
+			house_position += Vector3(0, 0, -cell_size / 2)
+		"below":
+			house_position += Vector3(0, 0, cell_size / 2)
+		"left":
+			house_position += Vector3(-cell_size / 2, 0, 0)
+		"right":
+			house_position += Vector3(cell_size / 2, 0, 0)
+
+	return house_position
+
+func get_house_footprint(origin: Vector3, direction: String, plot_count: int) -> Rect2:
+	var width = plot_count * cell_size
+	var depth = 16.0
+	match direction:
+		"below":
+			var start_x = origin.x - width / 2
+			var start_z = origin.z - depth
+			return Rect2(start_x, start_z, width, depth)
+		"above":
+			var start_x = origin.x - width / 2
+			return Rect2(start_x, origin.z, width, depth)
+		"left":
+			var start_z = origin.z - width / 2
+			return Rect2(origin.x, start_z, depth, width)
+		"right":
+			var start_x = origin.x - depth
+			var start_z = origin.z - width / 2
+			return Rect2(start_x, start_z, depth, width)
+		_:
+			return Rect2()
 
 func spawn_player():
 	if road_positions.is_empty() != true:
@@ -52,7 +107,6 @@ func find_house_candidates():
 	house_candidates.clear()
 	for i in range(grid_depth):
 		for j in range(grid_width):
-			#if i > 0 and i < (grid_depth - 1) and j > 0 and j < (grid_width - 1) and grid[i][j] == 0:
 			if grid[i][j] == 0:
 				var directions: Array[String] = []
 				
@@ -71,11 +125,46 @@ func find_house_candidates():
 					})
 	print(house_candidates)
 
+func overlaps_road(footprint: Rect2) -> bool:
+	for i in road_footprints:
+		if footprint.intersects(i):
+			return true
+	return false
 
+func overlaps_house(footprint: Rect2) -> bool:
+	for i in house_footprints:
+		if footprint.intersects(i):
+			return true
+	return false
+
+func calculate_world_footprint() -> void:
+	world_footprint = Rect2(-cell_size / 2, -cell_size / 2, grid_width * cell_size, grid_depth * cell_size)
+
+func is_inside_world(footprint: Rect2) -> bool:
+	return world_footprint.encloses(footprint)
+
+func spawn_houses():
+	for candidate in house_candidates:
+		var cell: Vector2i = candidate["cell"]
+		var directions: Array = candidate["directions"]
+		for direction in directions:
+			var origin = get_house_origin(cell, direction)
+			var footprint = get_house_footprint(origin, direction, 1)
+			if not overlaps_road(footprint) and not overlaps_house(footprint) and is_inside_world(footprint):
+				var house = house_scene.instantiate()
+				houses.add_child(house)
+				house.position = origin
+				house.rotation_degrees.y = get_house_rotation(direction)
+				house_footprints.append(footprint)
+				break
 
 func _ready() -> void:
 	initialize_grid()
+	calculate_world_footprint()
 	generate_roads()
 	find_house_candidates()
 	spawn_roads()
+	spawn_houses()
 	spawn_player()
+	print("World: ", world_footprint)
+	print("Road count: ", road_footprints.size())

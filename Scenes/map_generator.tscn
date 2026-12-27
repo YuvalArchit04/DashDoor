@@ -1,10 +1,26 @@
 [gd_scene format=3 uid="uid://ct1kdjpg1fjvu"]
 
 [ext_resource type="Script" uid="uid://efn17k5jnxku" path="res://Scripts/map_generator.gd" id="1_803pc"]
+[ext_resource type="PackedScene" uid="uid://dry52i0q6welh" path="res://Scenes/road_tile.tscn" id="2_3or5r"]
+[ext_resource type="PackedScene" uid="uid://dct8ltdx2smid" path="res://Scenes/house_plot.tscn" id="3_rcqok"]
+[ext_resource type="PackedScene" uid="uid://nkf3br1i3hat" path="res://Scenes/player.tscn" id="4_rcqok"]
 
-[node name="MapGenerator" type="Node3D" unique_id=123823278]
+[node name="MapGenerator" type="Node3D" unique_id=123823278 node_paths=PackedStringArray("player")]
 script = ExtResource("1_803pc")
+road_scene = ExtResource("2_3or5r")
+player = NodePath("Player")
+house_scene = ExtResource("3_rcqok")
 
 [node name="Roads" type="Node3D" parent="." unique_id=136276186]
 
 [node name="Plots" type="Node3D" parent="." unique_id=807806515]
+
+[node name="Houses" type="Node3D" parent="." unique_id=1235566441]
+
+[node name="Player" parent="." unique_id=680077538 instance=ExtResource("4_rcqok")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1452309193]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 54, 70, 54)
+projection = 1
+current = true
+size = 140.0
