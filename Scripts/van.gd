@@ -11,11 +11,18 @@ extends VehicleBody3D
 @export var speed_gain: float = 150.0
 @export var steering_change_rate: float = 2.5
 @export var cornering_force_multiplier: float = 1.3
+@export var sens: float = 0.04
 
 @onready var speedometer: Label = $CanvasLayer/Label
-@onready var van_cam: Camera3D = $VanCam
+@onready var van_cam: Camera3D = $CameraPivot/PitchPivot/SpringArm3D/VanCam
+@onready var camera_pivot: Node3D = $CameraPivot
+@onready var pitch_pivot: Node3D = $CameraPivot/PitchPivot
+
 
 var is_driving: bool = false
+var camera_idle_time: float = 0.0
+var camera_yaw_offset: float = 0.0
+var smoothed_heading: float = 0.0
 
 func enter_vehicle():
 	is_driving = true
@@ -25,7 +32,29 @@ func exit_vehicle():
 	is_driving = false
 	van_cam.current = false
 
+func _input(event: InputEvent) -> void:
+	if is_driving and event is InputEventMouseMotion:
+		camera_idle_time = 0.0
+		#camera_pivot.rotate_y(deg_to_rad(-event.relative.x * sens))
+		camera_yaw_offset += deg_to_rad(-event.relative.x * sens)
+		pitch_pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
+		pitch_pivot.rotation.x = clamp(pitch_pivot.rotation.x, deg_to_rad(-45), deg_to_rad(5))
+
+func update_camera(delta):
+	var target_angle = rotation.y + PI
+
+	smoothed_heading = lerp_angle(smoothed_heading, target_angle, clampf(3.0 * delta, 0.0, 1.0))
+	camera_idle_time += delta
+	camera_pivot.global_position = global_position + Vector3(0, 2.1, 0)
+	if camera_idle_time >= 2.0:
+		camera_yaw_offset = lerp_angle(camera_yaw_offset, 0.0, clampf(3.0 * delta, 0.0, 1.0))
+	
+	camera_pivot.rotation.y = smoothed_heading + camera_yaw_offset
+
 func _physics_process(delta: float) -> void:
+
+	update_camera(delta)
+
 	if is_driving:
 		var speed = linear_velocity.length() * 3.6
 		var forward_speed = linear_velocity.dot(global_transform.basis.z.normalized()) * 3.6

@@ -30,7 +30,7 @@ shadow_enabled = true
 environment = SubResource("Environment_qc4db")
 
 [node name="Van" parent="." unique_id=796248308 instance=ExtResource("1_lc1oi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24694234, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28504878, 0)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1098802210]
 use_collision = true

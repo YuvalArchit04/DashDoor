@@ -61,10 +61,6 @@ wheel_radius = 0.272
 wheel_friction_slip = 12.0
 suspension_stiffness = 25.0
 
-[node name="VanCam" type="Camera3D" parent="." unique_id=828602181]
-transform = Transform3D(-0.9998477, -0.005029647, 0.016711684, 0, 0.9575713, 0.28819633, -0.017452156, 0.28815243, -0.9574255, 1.3431476, 2.2761257, -3.5700836)
-fov = 78.2
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1550214502]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=162240792]
@@ -88,5 +84,20 @@ collision_layer = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DriverDoorInteraction" unique_id=1833170684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012614608, 0.08948061, 0.4395091)
 shape = SubResource("ConvexPolygonShape3D_6xii0")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1888812680]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.1, 0)
+top_level = true
+
+[node name="PitchPivot" type="Node3D" parent="CameraPivot" unique_id=778125510]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot/PitchPivot" unique_id=72171475]
+transform = Transform3D(1, 0, 0, 0, 1, 1.4901161e-08, -7.1054274e-15, -1.4901161e-08, 1, 0, 0, 0)
+spring_length = 6.0
+
+[node name="VanCam" type="Camera3D" parent="CameraPivot/PitchPivot/SpringArm3D" unique_id=828602181]
+h_offset = -0.6
+fov = 65.0
 
 [editable path="Van"]
