@@ -17,6 +17,8 @@ extends Node3D
 @onready var houses = $Houses
 @onready var sidewalks = $Sidewalks
 
+var map_random = true
+
 var world_footprint: Rect2
 
 
@@ -270,3 +272,4 @@ func _ready() -> void:
 	spawn_sidewalks()
 	spawn_houses()
 	spawn_player()
+
