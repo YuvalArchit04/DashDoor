@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://i3i3i4rhinwm" path="res://Scenes/delivery_zone.tscn" id="10_rvjhm"]
 [ext_resource type="PackedScene" uid="uid://ovpxh75ahs2u" path="res://Scenes/hud.tscn" id="11_cb6ip"]
 [ext_resource type="PackedScene" uid="uid://b1k28q0j8kwdi" path="res://Scenes/parcel_dispenser.tscn" id="12_vudi7"]
+[ext_resource type="PackedScene" uid="uid://45ax8nveygpb" path="res://Scenes/van.tscn" id="13_1vwyg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
 sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
@@ -105,6 +106,15 @@ size = Vector3(50, 1, 27)
 [node name="Player" parent="." unique_id=680077538 instance=ExtResource("6_aeo3b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85432243, 18.802103)
 visible = false
+base_speed = null
+current_speed = null
+walking_speed = null
+running_speed = null
+crouching_speed = null
+jump_velocity = null
+wading_multiplier = null
+sens = null
+throw_strength = null
 
 [node name="WaterArea" type="Area3D" parent="." unique_id=1700175129]
 script = ExtResource("7_vudi7")
@@ -130,9 +140,8 @@ collision_layer = 5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 13)
 collision_layer = 5
 
-[node name="Parcel" parent="." unique_id=1528915623 groups=["Parcel"] instance=ExtResource("9_worak")]
+[node name="Parcel" parent="." unique_id=1528915623 instance=ExtResource("9_worak")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 39, 22)
-collision_layer = 5
 
 [node name="DeliveryZone" parent="." unique_id=3514395 instance=ExtResource("10_rvjhm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.57434595, 24)
@@ -141,3 +150,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.57434595, 24)
 
 [node name="ParcelDispenser" parent="." unique_id=1217799342 instance=ExtResource("12_vudi7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.903612, -0.52434623, 13.09404)
+
+[node name="Van" parent="." unique_id=796248308 instance=ExtResource("13_1vwyg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.233499, 4.5306034, 0)

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://45ax8nveygpb" path="res://Scenes/van.tscn" id="1_lc1oi"]
 [ext_resource type="Texture2D" uid="uid://cfdn3pjwygs2y" path="res://Assets/PavingStones153_1K-PNG/PavingStones153.png" id="2_8od7v"]
+[ext_resource type="PackedScene" uid="uid://nkf3br1i3hat" path="res://Scenes/player.tscn" id="3_qc4db"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc1oi"]
 sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
@@ -35,3 +36,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24694234, 0)
 use_collision = true
 size = Vector3(124.02, 0.065, 123.775)
 material = SubResource("StandardMaterial3D_ys1qc")
+
+[node name="Player" parent="." unique_id=680077538 instance=ExtResource("3_qc4db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44753325, 7.811945)

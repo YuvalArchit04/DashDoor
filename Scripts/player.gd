@@ -8,6 +8,7 @@ extends CharacterBody3D
 @onready var shape_cast_3D = $ShapeCast3D
 @onready var interaction_ray: RayCast3D = $Head/Camera3D/InteractionRay
 @onready var marker_box: Marker3D = $Head/Camera3D/BoxPos
+@onready var van: VehicleBody3D = get_node("../Van")
 
 
 #Exports
@@ -27,6 +28,7 @@ var sprinting = false
 var crouching = false
 var in_water = false
 var carrying_parcel = false
+var is_driving = false
 
 #Something ig
 var crouching_depth = -0.5
@@ -36,6 +38,7 @@ var direction = Vector3.ZERO
 #Some player inv plus carrying stuff
 var duck_count: int = 0
 var parcel_carried: RigidBody3D = null
+var vehicle_riding: VehicleBody3D = null
 
 #Make it FPS like no more cursor cuz cursor bad :O
 func _ready():
@@ -43,6 +46,8 @@ func _ready():
 
 #Lock the cam so I dont do some granny ahh head movements
 func _input(event):
+	if is_driving:
+		return
 	if event is InputEventMouseMotion:
 		rotate_y(deg_to_rad(-event.relative.x * sens))
 		head.rotate_x(deg_to_rad(-event.relative.y * sens))
@@ -71,8 +76,21 @@ func _handle_interaction():
 		elif colliding_object.is_in_group("ParcelButton"):
 			var parent_colliding_object = colliding_object.get_parent()
 			parent_colliding_object.spawn_parcel()
-
 		print(duck_count)
+
+	if Input.is_action_just_pressed("enter_exit"):
+		var colliding_object = interaction_ray.get_collider()
+		if not is_driving and colliding_object != null and colliding_object.is_in_group("Vehicle_Door"):
+			van.enter_vehicle()
+			is_driving = true
+		elif is_driving:
+			van.exit_vehicle()
+			is_driving = false
+
+			
+
+		
+
 	if Input.is_action_just_pressed("left_click") and parcel_carried != null:
 		var cam_dir = -cam.global_transform.basis.z
 		parcel_carried.freeze = false
@@ -87,7 +105,10 @@ func _physics_process(delta: float):
 
 	_handle_interaction()
 
-		#The thing I made(Others were templates)
+	if is_driving:
+		return
+
+	#The thing I made(Others were templates)
 	if Input.is_action_pressed("crouch"):
 		base_speed = crouching_speed
 		head.position.y = lerp(head.position.y, 1.8 + crouching_depth, delta * lerp_speed)
@@ -112,14 +133,14 @@ func _physics_process(delta: float):
 			walking = true
 			sprinting = false
 			crouching = false
+
 	if in_water:
 		current_speed = base_speed * wading_multiplier
 	else:
 		current_speed = base_speed
 
 	if carrying_parcel:
-		parcel_carried.global_position = parcel_carried.global_position.lerp(marker_box.global_position, clampf(15.0 * delta, 0.0, 1.0))
-			
+		parcel_carried.global_position = parcel_carried.global_position.lerp(marker_box.global_position, clampf(15.0 * delta, 0.0, 1.0))		
 
 	#Gravitational Potential Energy
 	if not is_on_floor():
@@ -140,4 +161,5 @@ func _physics_process(delta: float):
 		velocity.z = move_toward(velocity.z, 0, current_speed)
 
 	#Movement Shmooment
+	
 	move_and_slide()
