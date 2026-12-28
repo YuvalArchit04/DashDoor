@@ -17,6 +17,7 @@ extends VehicleBody3D
 @onready var van_cam: Camera3D = $CameraPivot/PitchPivot/SpringArm3D/VanCam
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var pitch_pivot: Node3D = $CameraPivot/PitchPivot
+@onready var exit_point: Marker3D = $ExitPoint
 
 
 var is_driving: bool = false

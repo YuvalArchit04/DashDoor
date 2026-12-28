@@ -82,14 +82,16 @@ func _handle_interaction():
 		var colliding_object = interaction_ray.get_collider()
 		if not is_driving and colliding_object != null and colliding_object.is_in_group("Vehicle_Door"):
 			van.enter_vehicle()
+			standing_collision_shape.disabled = true
+			crouching_collision_shape.disabled = true
 			is_driving = true
+			velocity = Vector3.ZERO
 		elif is_driving:
 			van.exit_vehicle()
+			standing_collision_shape.disabled = false
+			global_position = van.exit_point.global_position
+			#cam.make_current()
 			is_driving = false
-
-			
-
-		
 
 	if Input.is_action_just_pressed("left_click") and parcel_carried != null:
 		var cam_dir = -cam.global_transform.basis.z
