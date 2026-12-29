@@ -676,7 +676,7 @@ radius = 0.165
 [node name="Van" type="VehicleBody3D" unique_id=796248308]
 mass = 1500.0
 center_of_mass_mode = 1
-center_of_mass = Vector3(0, 0.3, 0)
+center_of_mass = Vector3(0, 0.3, 0.5)
 contact_monitor = true
 max_contacts_reported = 8
 linear_damp_mode = 1
@@ -713,10 +713,10 @@ shape = SubResource("ConvexPolygonShape3D_mxdf6")
 [node name="FrontLeft" type="VehicleWheel3D" parent="." unique_id=322443555]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.962, 0.085, 1.728)
 use_as_steering = true
-wheel_roll_influence = 0.02
+wheel_roll_influence = 0.05
 wheel_radius = 0.272
 wheel_friction_slip = 12.0
-suspension_stiffness = 25.0
+suspension_stiffness = 30.0
 
 [node name="tiresfront_left" type="MeshInstance3D" parent="FrontLeft" unique_id=104101723]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.00030851364, -0.00024618953, -0.00016987324)
@@ -725,10 +725,10 @@ mesh = SubResource("ArrayMesh_o5f8i")
 [node name="FrontRight" type="VehicleWheel3D" parent="." unique_id=1072686296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.962, 0.085, 1.728)
 use_as_steering = true
-wheel_roll_influence = 0.02
+wheel_roll_influence = 0.05
 wheel_radius = 0.272
 wheel_friction_slip = 12.0
-suspension_stiffness = 25.0
+suspension_stiffness = 30.0
 
 [node name="tiresfront_right" type="MeshInstance3D" parent="FrontRight" unique_id=1459535494]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.00039219856, -0.00024619699, -0.00016987324)
@@ -737,10 +737,10 @@ mesh = SubResource("ArrayMesh_3a51h")
 [node name="BackLeft" type="VehicleWheel3D" parent="." unique_id=1301212067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.077, -0.926)
 use_as_traction = true
-wheel_roll_influence = 0.02
+wheel_roll_influence = 0.05
 wheel_radius = 0.272
 wheel_friction_slip = 12.0
-suspension_stiffness = 25.0
+suspension_stiffness = 30.0
 
 [node name="tiresback_left" type="MeshInstance3D" parent="BackLeft" unique_id=193535172]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.0002053976, 3.581494e-05, -0.00021588802)
@@ -749,10 +749,10 @@ mesh = SubResource("ArrayMesh_ecur3")
 [node name="BackRight" type="VehicleWheel3D" parent="." unique_id=976839115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.077, -0.926)
 use_as_traction = true
-wheel_roll_influence = 0.02
+wheel_roll_influence = 0.05
 wheel_radius = 0.272
 wheel_friction_slip = 12.0
-suspension_stiffness = 25.0
+suspension_stiffness = 30.0
 
 [node name="tiresback_right" type="MeshInstance3D" parent="BackRight" unique_id=1133234499]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.00028955936, 3.580749e-05, -0.00021588802)
@@ -798,10 +798,10 @@ h_offset = -0.6
 fov = 65.0
 
 [node name="ExitPoint" type="Marker3D" parent="." unique_id=1281709541]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.508244, 0.9409983, 0.83418655)
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.4272842, -0.045, 0.834)
 
 [node name="ExitCheck" type="ShapeCast3D" parent="ExitPoint" unique_id=1470061434]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20431745, 0)
+transform = Transform3D(1, 0, -8.4703295e-22, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.045, 0)
 shape = SubResource("CapsuleShape3D_18rac")
 target_position = Vector3(0, 0, 0)
 collision_mask = 255

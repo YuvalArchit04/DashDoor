@@ -6,6 +6,7 @@ extends Node3D
 @export var cell_size: float = 12.0
 @export var road_scene: PackedScene
 @export var player: CharacterBody3D
+@export var van: VehicleBody3D
 @export var house_scene: PackedScene
 @export var sidewalk_scene: PackedScene
 @export var sidewalk_width: float = 2.0
@@ -21,6 +22,7 @@ var map_random = true
 
 var world_footprint: Rect2
 
+var spawn_location: Vector3
 
 #region array_vars
 var grid: Array = []
@@ -151,8 +153,11 @@ func get_house_footprint(origin: Vector3, direction: String, plot_count: int) ->
 
 func spawn_player():
 	if road_positions.is_empty() != true:
-		var spawn_location: Vector3 = road_positions.pick_random()
+		spawn_location = road_positions.pick_random()
 		player.global_position = spawn_location + Vector3(0, 2, 0)
+		van.global_position = spawn_location + Vector3(3, 3, 3)
+		van.spawn_location = van.global_position
+		player.spawn_location = player.global_position
 
 func find_house_candidates():
 	house_candidates.clear()

@@ -20,6 +20,12 @@ glow_enabled = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ys1qc"]
 albedo_texture = ExtResource("2_8od7v")
 
+[sub_resource type="BoxMesh" id="BoxMesh_18rac"]
+size = Vector3(0.520573, 1.62056, 4.5032988)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pwqrp"]
+size = Vector3(0.520573, 1.62056, 4.5032988)
+
 [node name="Test" type="Node3D" unique_id=1504177977]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=39909083]
@@ -30,7 +36,7 @@ shadow_enabled = true
 environment = SubResource("Environment_qc4db")
 
 [node name="Van" parent="." unique_id=796248308 instance=ExtResource("1_lc1oi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28504878, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8039267, 0.28504878, -4.7357607)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1098802210]
 use_collision = true
@@ -39,3 +45,19 @@ material = SubResource("StandardMaterial3D_ys1qc")
 
 [node name="Player" parent="." unique_id=680077538 instance=ExtResource("3_qc4db")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44753325, 7.811945)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=644041071]
+transform = Transform3D(0.23521413, 0, 0.97194356, 0, 1, 0, -0.97194356, 0, 0.23521413, 3.504042, 1.6863087, 5.794561)
+use_collision = true
+size = Vector3(9.104065, 3.3076172, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=703471591]
+transform = Transform3D(1, 0, 0, 0, 1.9205961, 0, 0, 0, 1, 4.8785477, 2.9228985, -5.013796)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=234336667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6946687, 0)
+mesh = SubResource("BoxMesh_18rac")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=123665340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6946687, 0)
+shape = SubResource("BoxShape3D_pwqrp")

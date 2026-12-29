@@ -104,17 +104,8 @@ use_collision = true
 size = Vector3(50, 1, 27)
 
 [node name="Player" parent="." unique_id=680077538 instance=ExtResource("6_aeo3b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85432243, 18.802103)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8761253, 4.0664797, 3.1516724)
 visible = false
-base_speed = null
-current_speed = null
-walking_speed = null
-running_speed = null
-crouching_speed = null
-jump_velocity = null
-wading_multiplier = null
-sens = null
-throw_strength = null
 
 [node name="WaterArea" type="Area3D" parent="." unique_id=1700175129]
 script = ExtResource("7_vudi7")

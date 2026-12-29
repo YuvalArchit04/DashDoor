@@ -5,15 +5,39 @@
 [ext_resource type="PackedScene" uid="uid://dct8ltdx2smid" path="res://Scenes/house_plot.tscn" id="3_rcqok"]
 [ext_resource type="PackedScene" uid="uid://cyqqybkdapbth" path="res://Scenes/sidewalk.tscn" id="4_n4pg7"]
 [ext_resource type="PackedScene" uid="uid://nkf3br1i3hat" path="res://Scenes/player.tscn" id="4_rcqok"]
+[ext_resource type="PackedScene" uid="uid://45ax8nveygpb" path="res://Scenes/van.tscn" id="5_fckig"]
 
-[node name="MapGenerator" type="Node3D" unique_id=123823278 node_paths=PackedStringArray("player")]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fckig"]
+sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
+sky_horizon_color = Color(0.5849947, 0.6599797, 0.69209695, 1)
+ground_horizon_color = Color(0.5849947, 0.6599797, 0.69209695, 1)
+
+[sub_resource type="Sky" id="Sky_hpobp"]
+sky_material = SubResource("ProceduralSkyMaterial_fckig")
+
+[sub_resource type="Environment" id="Environment_vftah"]
+background_mode = 2
+sky = SubResource("Sky_hpobp")
+glow_enabled = true
+
+[node name="MapGenerator" type="Node3D" unique_id=123823278 node_paths=PackedStringArray("player", "van")]
 script = ExtResource("1_803pc")
 grid_width = 40
 grid_depth = 60
 road_scene = ExtResource("2_3or5r")
 player = NodePath("Player")
+van = NodePath("Van")
 house_scene = ExtResource("3_rcqok")
 sidewalk_scene = ExtResource("4_n4pg7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1670396384]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=323526755]
+environment = SubResource("Environment_vftah")
+
+[node name="Van" parent="." unique_id=796248308 instance=ExtResource("5_fckig")]
 
 [node name="Roads" type="Node3D" parent="." unique_id=136276186]
 

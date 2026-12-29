@@ -34,6 +34,7 @@ var is_driving = false
 var crouching_depth = -0.5
 var lerp_speed = 15
 var direction = Vector3.ZERO
+var spawn_location: Vector3
 
 #Some player inv plus carrying stuff
 var duck_count: int = 0
@@ -86,11 +87,10 @@ func _handle_interaction():
 			crouching_collision_shape.disabled = true
 			is_driving = true
 			velocity = Vector3.ZERO
-		elif is_driving:
+		elif is_driving and van.can_exit():
 			van.exit_vehicle()
 			standing_collision_shape.disabled = false
 			global_position = van.exit_point.global_position
-			#cam.make_current()
 			is_driving = false
 
 	if Input.is_action_just_pressed("left_click") and parcel_carried != null:
@@ -109,6 +109,9 @@ func _physics_process(delta: float):
 
 	if is_driving:
 		return
+
+	if global_position.y < -20:
+		global_position = spawn_location
 
 	#The thing I made(Others were templates)
 	if Input.is_action_pressed("crouch"):
