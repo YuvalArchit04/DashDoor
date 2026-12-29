@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cyqqybkdapbth" path="res://Scenes/sidewalk.tscn" id="4_n4pg7"]
 [ext_resource type="PackedScene" uid="uid://nkf3br1i3hat" path="res://Scenes/player.tscn" id="4_rcqok"]
 [ext_resource type="PackedScene" uid="uid://45ax8nveygpb" path="res://Scenes/van.tscn" id="5_fckig"]
+[ext_resource type="PackedScene" uid="uid://ovpxh75ahs2u" path="res://Scenes/hud.tscn" id="7_hpobp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fckig"]
 sky_top_color = Color(0.15123436, 0.48217475, 0.64664376, 1)
@@ -82,3 +83,5 @@ mesh = SubResource("BoxMesh_pwqrp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=759414723]
 shape = SubResource("BoxShape3D_wfgne")
+
+[node name="Hud" parent="." unique_id=2122076355 instance=ExtResource("7_hpobp")]

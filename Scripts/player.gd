@@ -40,6 +40,7 @@ var spawn_location: Vector3
 var duck_count: int = 0
 var parcel_carried: RigidBody3D = null
 var vehicle_riding: VehicleBody3D = null
+var reset_cooldown: float = 0.0
 
 #Make it FPS like no more cursor cuz cursor bad :O
 func _ready():
@@ -71,9 +72,11 @@ func _handle_interaction():
 		elif colliding_object.is_in_group("Parcel") and parcel_carried == null:
 			print("It's a Parcel")
 			colliding_object.freeze = true
+			colliding_object.set_deferred("disabled", true)
 			parcel_carried = colliding_object
 			carrying_parcel = true
 			parcel_carried.add_collision_exception_with(self)
+			parcel_carried.add_collision_exception_with(van)
 		elif colliding_object.is_in_group("ParcelButton"):
 			var parent_colliding_object = colliding_object.get_parent()
 			parent_colliding_object.spawn_parcel()
@@ -95,17 +98,24 @@ func _handle_interaction():
 
 	if Input.is_action_just_pressed("left_click") and parcel_carried != null:
 		var cam_dir = -cam.global_transform.basis.z
+		parcel_carried.set_deferred("disabled", false)
 		parcel_carried.freeze = false
 		carrying_parcel = false
 		parcel_carried.apply_central_impulse(cam_dir * throw_strength)
 		parcel_carried.remove_collision_exception_with(self)
+		parcel_carried.remove_collision_exception_with(van)
 		parcel_carried = null
-
+	
+	if Input.is_action_just_pressed("Reset") and reset_cooldown >= 4:
+		van.global_position += Vector3(0, 1, 0)
+		reset_cooldown = 0.0
 
 #Physics is useful huh thats something
 func _physics_process(delta: float):
 
 	_handle_interaction()
+
+	reset_cooldown += delta
 
 	if is_driving:
 		return

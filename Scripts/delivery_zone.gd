@@ -1,5 +1,7 @@
 extends Area3D
 
+signal delivery_completed
+
 @export var reward: int = 50
 
 var is_active: bool = false
@@ -20,5 +22,8 @@ func _physics_process(_delta: float) -> void:
 			print("Received Parcel!")
 			Economy.add_money(reward)
 			print("Balance: ", Economy.money)
+			change_state(false)
 			body.queue_free()
+			delivery_completed.emit()
+			return
 

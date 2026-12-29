@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ovpxh75ahs2u"]
 
 [ext_resource type="Script" uid="uid://bms85785sxsty" path="res://Scripts/hud.gd" id="1_e0onf"]
+[ext_resource type="Texture2D" uid="uid://dtimlqjwg2x53" path="res://Assets/Arrow.jpg" id="2_fccik"]
 
 [node name="Hud" type="CanvasLayer" unique_id=2122076355]
 script = ExtResource("1_e0onf")
@@ -25,3 +26,20 @@ offset_bottom = 70.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 32
 text = "Money: $0"
+
+[node name="DirectionArrow" type="TextureRect" parent="Control" unique_id=413271802]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 446.0
+offset_right = 317.0
+offset_bottom = 589.0
+pivot_offset = Vector2(40, 40)
+mouse_filter = 2
+texture = ExtResource("2_fccik")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DistanceLabel" type="Label" parent="Control" unique_id=1845665993]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

@@ -1,7 +1,7 @@
 extends Node
 
 var money: int = 0
-signal money_changed(new_money: int)
+signal money_changed()
 
 func add_money(amount: int) -> void:
 	if amount > 0:

@@ -251,6 +251,8 @@ func spawn_houses():
 				house.rotation_degrees.y = get_house_rotation(direction)
 				house_footprints.append(footprint)
 				spawned_houses.append(house)
+				var zone = house.get_node("Visuals/DeliveryZone")
+				zone.delivery_completed.connect(select_delivery_target)
 				break
 
 func generate_ground():

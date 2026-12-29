@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://45ax8nveygpb"]
 
 [ext_resource type="Script" uid="uid://b5x48ukhe2lkf" path="res://Scripts/van.gd" id="1_6xii0"]
+[ext_resource type="PackedScene" uid="uid://b1k28q0j8kwdi" path="res://Scenes/parcel_dispenser.tscn" id="2_6xii0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ywyb"]
 resource_name = "bumpers"
@@ -805,3 +806,6 @@ transform = Transform3D(1, 0, -8.4703295e-22, 0, 0.9999999, 0, 0, 0, 0.9999999, 
 shape = SubResource("CapsuleShape3D_18rac")
 target_position = Vector3(0, 0, 0)
 collision_mask = 255
+
+[node name="ParcelDispenser" parent="." unique_id=1217799342 instance=ExtResource("2_6xii0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6020701, 0.950801, -1.5531654)

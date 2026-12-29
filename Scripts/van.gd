@@ -1,7 +1,7 @@
 extends VehicleBody3D
 
 @export var acceleration_force: float = 2000.0
-@export var reverse_acceleration_force: float = 1200.0
+@export var reverse_acceleration_force: float = 1500.0
 @export var min_steering: float = 0.14
 @export var max_steering: float = 0.65
 @export var brake_force: float = 20.0
@@ -44,7 +44,6 @@ func exit_vehicle() -> void:
 func _input(event: InputEvent) -> void:
 	if is_driving and event is InputEventMouseMotion:
 		camera_idle_time = 0.0
-		#camera_pivot.rotate_y(deg_to_rad(-event.relative.x * sens))
 		camera_yaw_offset += deg_to_rad(-event.relative.x * sens)
 		pitch_pivot.rotate_x(deg_to_rad(-event.relative.y * sens))
 		pitch_pivot.rotation.x = clamp(pitch_pivot.rotation.x, deg_to_rad(-45), deg_to_rad(5))
