@@ -20,6 +20,22 @@ background_mode = 2
 sky = SubResource("Sky_hpobp")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fckig"]
+albedo_color = Color(0.74509805, 1, 0, 1)
+emission_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_18rac"]
+material = SubResource("StandardMaterial3D_fckig")
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2m8ty"]
+albedo_color = Color(0.39215687, 1, 0.09411765, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pwqrp"]
+material = SubResource("StandardMaterial3D_2m8ty")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfgne"]
+
 [node name="MapGenerator" type="Node3D" unique_id=123823278 node_paths=PackedStringArray("player", "van")]
 script = ExtResource("1_803pc")
 grid_width = 40
@@ -54,3 +70,15 @@ projection = 1
 size = 140.0
 
 [node name="Sidewalks" type="Node3D" parent="." unique_id=785698445]
+
+[node name="DeliveryMarker" type="MeshInstance3D" parent="." unique_id=318853956]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_18rac")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=2108042913]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=995826293]
+mesh = SubResource("BoxMesh_pwqrp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=759414723]
+shape = SubResource("BoxShape3D_wfgne")

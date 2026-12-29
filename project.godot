@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Taiyaki"
-run/main_scene="uid://s6be4ixbpyf2"
+run/main_scene="uid://ct1kdjpg1fjvu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -17,12 +17,16 @@ extends Node3D
 @onready var roads = $Roads
 @onready var houses = $Houses
 @onready var sidewalks = $Sidewalks
+@onready var delivery_marker: MeshInstance3D = $DeliveryMarker
+@onready var ground: StaticBody3D = $Ground
 
 var map_random = true
 
 var world_footprint: Rect2
 
 var spawn_location: Vector3
+
+var delivery_target: Node3D
 
 #region array_vars
 var grid: Array = []
@@ -31,6 +35,8 @@ var house_candidates: Array[Dictionary] = []
 var road_footprints: Array[Rect2] = []
 var house_footprints: Array[Rect2] = []
 var sidewalk_footprints: Array[Rect2] = []
+var spawned_houses: Array[Node3D] = []
+
 
 #endregion
 
@@ -179,7 +185,6 @@ func find_house_candidates():
 						"cell": Vector2i(j, i),
 						"directions": directions
 					})
-	print(house_candidates)
 
 func overlaps_road(footprint: Rect2) -> bool:
 	for i in road_footprints:
@@ -245,7 +250,21 @@ func spawn_houses():
 				house.position = origin
 				house.rotation_degrees.y = get_house_rotation(direction)
 				house_footprints.append(footprint)
+				spawned_houses.append(house)
 				break
+
+func generate_ground():
+	var center = world_footprint.get_center()
+	ground.position = Vector3(center.x, -0.6, center.y)
+	var ground_size = Vector3(grid_width * cell_size, 1.0, grid_depth * cell_size)
+	ground.get_node("MeshInstance3D").mesh.size = ground_size
+	ground.get_node("CollisionShape3D").shape.size = ground_size
+
+func select_delivery_target():
+	if not spawned_houses.is_empty():
+		delivery_target = spawned_houses.pick_random()
+		delivery_target.get_node("Visuals/DeliveryZone").change_state(true)
+		delivery_marker.global_position = delivery_target.global_position + Vector3(0, 6, 0)
 
 func get_sidewalk_footprint(origin: Vector3, direction: String) -> Rect2:
 	match direction:
@@ -271,10 +290,12 @@ func overlaps_sidewalk(footprint: Rect2) -> bool:
 func _ready() -> void:
 	initialize_grid()
 	calculate_world_footprint()
+	generate_ground()
 	generate_roads()
 	find_house_candidates()
 	spawn_roads()
 	spawn_sidewalks()
 	spawn_houses()
+	select_delivery_target()
 	spawn_player()
 

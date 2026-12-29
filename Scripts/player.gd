@@ -13,10 +13,10 @@ extends CharacterBody3D
 
 #Exports
 @export var base_speed = 5.0
-@export var current_speed = 5.0
-@export var walking_speed = 5.0
-@export var running_speed = 8.0
-@export var crouching_speed = 3
+@export var current_speed = 3.5
+@export var walking_speed = 3.5
+@export var running_speed = 5.5
+@export var crouching_speed = 2
 @export var jump_velocity = 4.5
 @export var wading_multiplier = 0.55
 @export var sens = 0.04

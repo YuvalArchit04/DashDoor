@@ -5,10 +5,11 @@ extends VehicleBody3D
 @export var min_steering: float = 0.14
 @export var max_steering: float = 0.65
 @export var brake_force: float = 20.0
-@export var speed_limit: float = 40.0
-@export var reverse_speed_limit: float = 20.0
+@export var speed_limit: float = 65
+@export var reverse_speed_limit: float = 30.0
 @export var force_change_rate: float = 5500.0
 @export var speed_gain: float = 150.0
+@export var steering_reference_speed: float = 40.0
 @export var steering_change_rate: float = 2.5
 @export var cornering_force_multiplier: float = 1.3
 @export var sens: float = 0.04
@@ -94,7 +95,7 @@ func _physics_process(delta: float) -> void:
 		engine_force = move_toward(engine_force, target_force, force_change_rate * delta)
 	
 		
-		var current_steering = lerpf(max_steering, min_steering, pow(clampf(speed / speed_limit, 0, 1), 2))
+		var current_steering = lerpf(max_steering, min_steering, pow(clampf(speed / steering_reference_speed, 0, 1), 2))
 		var target_steering = turn * current_steering
 		steering = move_toward(steering, target_steering, steering_change_rate * delta)
 
