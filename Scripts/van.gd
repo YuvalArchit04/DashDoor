@@ -20,6 +20,8 @@ extends VehicleBody3D
 @onready var pitch_pivot: Node3D = $CameraPivot/PitchPivot
 @onready var exit_point: Marker3D = $ExitPoint
 @onready var exit_check: ShapeCast3D = $ExitPoint/ExitCheck
+@onready var backdoor_left: MeshInstance3D = $Van/backdoors_left 
+@onready var backdoor_right: MeshInstance3D = $Van/backdoors_right
 
 
 var is_driving: bool = false
